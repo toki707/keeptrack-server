@@ -20,7 +20,7 @@ app.use("/api", userRoutes);
 
 if (process.env.NODE_ENV !== "test") {
     await connectToDatabase();
-    app.listen(3000, () => {
+    app.listen(3000, "0.0.0.0", () => {
         console.log("Server running on port 3000");
     });
     process.on("SIGINT", async () => {

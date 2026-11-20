@@ -15,6 +15,7 @@ const CircuitSchema = new Schema({
     highestPoint: { type: String, required: false },
     lowestPoint: { type: String, required: false },
     preview: { type: String, required: false },
+    overview: { type: String, required: false },
     outline: { type: String, required: false },
     location: { type: String, required: false },
     isFav: { type: Boolean, required: false },
