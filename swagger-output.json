@@ -1,0 +1,318 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Keeptrack API documentation",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "host": "localhost:3000",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/api/circuits": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/voitures": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/users": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Circuit": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Monza"
+        },
+        "description": {
+          "type": "string",
+          "example": "Autodrom di Monza"
+        },
+        "tags": {
+          "type": "array",
+          "example": [
+            "circuit",
+            "original",
+            "Italy"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "country": {
+          "type": "string",
+          "example": "Italie"
+        },
+        "city": {
+          "type": "string",
+          "example": "Monza (MI)"
+        },
+        "lengthKm": {
+          "type": "string",
+          "example": "7.004 km"
+        },
+        "pitboxes": {
+          "type": "string",
+          "example": "26"
+        },
+        "run": {
+          "type": "string",
+          "example": "horaire"
+        },
+        "yearCreation": {
+          "type": "number",
+          "example": 1922
+        },
+        "highestPoint": {
+          "type": "string",
+          "example": "170m"
+        },
+        "lowestPoint": {
+          "type": "string",
+          "example": "155m"
+        },
+        "preview": {
+          "type": "string",
+          "example": "assets/images/tracks/previews/monza.png"
+        },
+        "outline": {
+          "type": "string",
+          "example": "assets/images/tracks/outlines/monza.png"
+        },
+        "location": {
+          "type": "string",
+          "example": "it"
+        },
+        "isFav": {
+          "type": "boolean",
+          "example": true
+        }
+      }
+    },
+    "User": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "banksobrayant8"
+        },
+        "performances": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "circuit": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "Monza"
+                  },
+                  "localtion": {
+                    "type": "string",
+                    "example": "it"
+                  },
+                  "country": {
+                    "type": "string",
+                    "example": "Italie"
+                  },
+                  "city": {
+                    "type": "string",
+                    "example": "Monza (DI)"
+                  },
+                  "preview": {
+                    "type": "string",
+                    "example": "assets/images/tracks/previews/monza.png"
+                  },
+                  "outline": {
+                    "type": "string",
+                    "example": "assets/images/tracks/outlines/monza.png"
+                  }
+                }
+              },
+              "voitures": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "example": [
+                    "1:31.245",
+                    "1:32.055",
+                    "1:31.789",
+                    "1:31.583"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "objectifs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cricuit": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "Spa"
+                  }
+                }
+              },
+              "voiture": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "Ferrari F2004"
+                  },
+                  "preview": {
+                    "type": "string",
+                    "example": "assets/images/cars/previews/ks_ferrari_f2004.jpg"
+                  }
+                }
+              },
+              "tempsCible": {
+                "type": "string",
+                "example": "1:41.000"
+              },
+              "tempsDepart": {
+                "type": "string",
+                "example": "1:41.987"
+              }
+            }
+          }
+        },
+        "banner": {
+          "type": "string",
+          "example": "assets/images/user/banner/toki-banner.jpg"
+        },
+        "pfp": {
+          "type": "string",
+          "example": "assets/images/user/pfp/toki-pfp.jpg"
+        },
+        "at": {
+          "type": "string",
+          "example": "jordan"
+        }
+      }
+    },
+    "Voiture": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "Mclaren P1"
+        },
+        "brand": {
+          "type": "string",
+          "example": "Mclaren"
+        },
+        "descrption": {
+          "type": "string",
+          "example": "The astonishing new McLaren P1™ has a clear goal - to be the best driver's car in the world on road and track. To achieve this objective, McLaren is using all of its 50 years of racing experience and success, especially in the fields of aerodynamics and lightweight carbon fibre technology.The result is a car that has an unprecedented amount of downforce for a road vehicle. Similar levels to a GT3 racing car and yet with even greater ground effect. This downforce not only boosts cornering and braking performance. It also helps balance, stability and driveability at all speeds.</br></br> The best driver's car in the world must also have exceptional straight-line performance and instant throttle response. To deliver this, the McLaren P1™ uses an innovative IPAS petrol-electric powertrain comprising a substantially revised 3.8-litre twin-turbo V8 petrol engine, coupled to a single electric motor, collectively known as M838TQ. Combined power output is 916 PS. As important as absolute power is the electric motor's ability to provide instant torque, making the powertrain superbly responsive.</br></br> Top speed is electronically limited to 350 km/h, with the 0-100 km/h standing start acceleration taking less than three seconds. The McLaren P1™ will power from rest to 200 km/h in less than seven seconds, and on to 300 km/h in less than 17 seconds - a full five seconds quicker than the McLaren F1."
+        },
+        "tags": {
+          "type": "array",
+          "example": [
+            "#Hypercars",
+            "rwd",
+            "street",
+            "semiautomatic",
+            "great britain"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "classCar": {
+          "type": "string",
+          "example": "street"
+        },
+        "specs": {
+          "type": "object",
+          "properties": {
+            "bhp": {
+              "type": "string",
+              "example": "903bhp"
+            },
+            "torque": {
+              "type": "string",
+              "example": "900Nm"
+            },
+            "weight": {
+              "type": "string",
+              "example": "1450kg"
+            },
+            "topSpeed": {
+              "type": "string",
+              "example": "350km/h"
+            },
+            "acceleration": {
+              "type": "string",
+              "example": "2.8s 0-100"
+            },
+            "pwratio": {
+              "type": "string",
+              "example": "1.60kg/hp"
+            },
+            "range": {
+              "type": "number",
+              "example": 135
+            }
+          }
+        },
+        "preview": {
+          "type": "string",
+          "example": "assets/images/cars/previews/ks_mclaren_p1.jpg"
+        },
+        "overview": {
+          "type": "string",
+          "example": "assets/images/cars/overviews/ks_mclaren_p1.jpg"
+        },
+        "isFav": {
+          "type": "boolean",
+          "example": true
+        }
+      }
+    }
+  }
+}
